@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ambulance, ArrowRight, Briefcase, Building2, Calculator, Car, Check, ChevronDown, HeartPulse, House, LockKeyhole, Plane, ShieldCheck, X } from "lucide-react";
 import QuraCornerBrackets from "@/components/Common/QuraCornerBrackets";
-import { INSURANCE_PRODUCTS, getInsuranceProduct } from "@/data/insurance";
+import { INSURANCE_PRODUCTS, TERM_COVER_GUIDE, getInsuranceProduct, type InsuranceProduct } from "@/data/insurance";
+import { CONTENT_REVIEW, authorPath, defaultReviewer } from "@/data/team";
+import { OG_DEFAULTS, ORGANIZATION_ID, WEBSITE_ID, absoluteUrl, breadcrumbJsonLd, officerPersonRef, serializeJsonLd } from "@/lib/site";
 
 const ICONS = { ShieldCheck, HeartPulse, Building2, Car, House, Plane, Briefcase, LockKeyhole, Ambulance };
 
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/insurance/[slug]"
     title: { absolute: title },
     description: product.metaDescription,
     alternates: { canonical: `/insurance/${product.slug}` },
-    openGraph: { type: "website", url: `/insurance/${product.slug}`, title, description: product.metaDescription },
+    openGraph: { ...OG_DEFAULTS, type: "website", url: `/insurance/${product.slug}`, title, description: product.metaDescription },
   };
 }
 
@@ -30,9 +32,12 @@ export default async function InsuranceProductPage({ params }: PageProps<"/insur
   const product = getInsuranceProduct((await params).slug);
   if (!product) notFound();
   const others = INSURANCE_PRODUCTS.filter((p) => p.slug !== product.slug);
+  const reviewer = defaultReviewer();
+  const reviewedOn = formatReviewDate(CONTENT_REVIEW.insurancePagesReviewed);
 
   return (
     <div className="bg-bg-main text-primary">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(productJsonLd(product)) }} />
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:px-10 lg:grid-cols-[1.05fr_.95fr]">
@@ -40,7 +45,12 @@ export default async function InsuranceProductPage({ params }: PageProps<"/insur
             <h1 className="text-[clamp(2.2rem,6vw,4.5rem)] font-semibold leading-[1.04] tracking-[-.045em]">
               {product.headline} <span className="font-brand-emphasis text-secondary">{product.headlineEmphasis}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-muted">{product.intro}</p>
+            <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-primary">{product.definition}</p>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-text-muted">{product.intro}</p>
+            <p className="mt-5 text-sm text-text-muted">
+              Last reviewed: <time dateTime={CONTENT_REVIEW.insurancePagesReviewed}>{reviewedOn}</time> by{" "}
+              <Link href={authorPath(reviewer.slug)} className="font-semibold text-primary underline-offset-2 hover:underline">{reviewer.name}</Link>, {reviewer.credential}
+            </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="/#contact" className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-dark">
                 Talk to an advisor <ArrowRight size={19} className="transition group-hover:translate-x-1" />
@@ -71,6 +81,8 @@ export default async function InsuranceProductPage({ params }: PageProps<"/insur
           ))}
         </div>
       </section>
+
+      {product.slug === "term-life" && <TermCoverGuide />}
 
       {/* Covered / not covered */}
       <section className="py-20 md:py-28">
@@ -257,4 +269,94 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
       <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-.03em] md:text-5xl">{title}</h2>
     </div>
   );
+}
+
+function TermCoverGuide() {
+  const { question, answer, table } = TERM_COVER_GUIDE;
+  return (
+    <section className="pt-20 md:pt-28" aria-labelledby="term-cover-guide">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
+        <div>
+          <span className="text-sm font-bold uppercase tracking-[.2em] text-secondary">Quick answer</span>
+          <h2 id="term-cover-guide" className="mt-4 text-3xl font-semibold leading-tight tracking-[-.03em] md:text-5xl">{question}</h2>
+          {answer.map((para) => (
+            <p key={para.slice(0, 32)} className="mt-5 text-lg leading-relaxed text-text-muted">{para}</p>
+          ))}
+          <Link href="/tools/coverage-check" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+            <Calculator size={18} /> Open the coverage calculator
+          </Link>
+        </div>
+        <div className="overflow-x-auto rounded-3xl border border-primary/10 bg-white p-6 md:p-7">
+          <table className="w-full border-collapse text-left">
+            <caption className="mb-4 text-left text-sm font-semibold text-primary">{table.caption}</caption>
+            <thead>
+              <tr className="border-b border-primary/10 text-sm text-text-muted">
+                <th scope="col" className="py-3 pr-4 font-semibold">Annual income</th>
+                <th scope="col" className="py-3 pr-4 font-semibold">10× income</th>
+                <th scope="col" className="py-3 font-semibold">15× income</th>
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={row.income} className="border-b border-primary/5 last:border-0">
+                  <th scope="row" className="py-3 pr-4 font-semibold">{row.income}</th>
+                  <td className="py-3 pr-4 text-text-muted">{row.low}</td>
+                  <td className="py-3 text-text-muted">{row.high}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function formatReviewDate(isoDate: string) {
+  return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(isoDate));
+}
+
+/** Service + WebPage + BreadcrumbList graph for a product page. */
+function productJsonLd(product: InsuranceProduct) {
+  const url = absoluteUrl(`/insurance/${product.slug}`);
+  const reviewer = defaultReviewer();
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: product.serviceName,
+        serviceType: product.serviceType,
+        description: product.definition,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: { "@type": "Country", name: "India" },
+        url,
+        image: absoluteUrl(product.image.src),
+      },
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: `${product.name} | Qura Insure`,
+        description: product.metaDescription,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": `${url}#service` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        dateModified: CONTENT_REVIEW.insurancePagesReviewed,
+        lastReviewed: CONTENT_REVIEW.insurancePagesReviewed,
+        reviewedBy: officerPersonRef(reviewer),
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+      breadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Insurance", path: "/insurance" },
+          { name: product.name, path: `/insurance/${product.slug}` },
+        ],
+        `${url}#breadcrumb`,
+      ),
+    ],
+  };
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_DEFAULTS } from "@/lib/site";
 import Link from "next/link";
 import LegalPage, { LegalContact, type LegalSection } from "@/components/Legal/LegalPage";
 import { LEGAL_ENTITY } from "@/data/content";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
-  openGraph: { type: "website", url: "/privacy", title: TITLE, description: DESCRIPTION },
+  openGraph: { ...OG_DEFAULTS, type: "website", url: "/privacy", title: TITLE, description: DESCRIPTION },
 };
 
 const name = LEGAL_ENTITY.legalName || LEGAL_ENTITY.brandName;

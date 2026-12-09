@@ -2,6 +2,9 @@ import { INSURANCE_MENU } from "@/data/content";
 import { isContentUnavailable } from "@/lib/rankmesh/content-store";
 import { BLOG_INDEX_PATH, SITE_URL, articlePath } from "@/lib/rankmesh/config.server";
 import { contentStore } from "@/lib/rankmesh/store.server";
+import { KEY_OFFICERS, authorPath } from "@/data/team";
+import { isMergedBlogPost } from "@/lib/redirects";
+import { PAGE_LAST_MODIFIED } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +25,19 @@ export async function GET() {
     });
   }
 
+  // Static pages use maintained content-modified dates (PAGE_LAST_MODIFIED), never the build time.
+  const articles = snapshot.articles.filter(article => !isMergedBlogPost(article.slug));
+  const staticPage = (path: string, lastmodKey = path) => ({ loc: `${SITE_URL}${path}`, lastmod: PAGE_LAST_MODIFIED[lastmodKey] ?? null });
   const entries: { loc: string; lastmod: string | null }[] = [
-    { loc: `${SITE_URL}/`, lastmod: null },
-    ...[...INSURANCE_MENU.map(item => `/insurance/${item.slug}`), "/tools/coverage-check", "/privacy", "/terms"].map(path => ({ loc: `${SITE_URL}${path}`, lastmod: null })),
-    { loc: `${SITE_URL}${BLOG_INDEX_PATH}`, lastmod: isoDate(snapshot.articles[0]?.modifiedAt ?? snapshot.articles[0]?.publishedAt ?? null) },
-    ...snapshot.articles.map(article => ({
+    staticPage("/"),
+    staticPage("/insurance"),
+    ...INSURANCE_MENU.map(item => staticPage(`/insurance/${item.slug}`, "/insurance")),
+    staticPage("/tools/coverage-check"),
+    staticPage("/privacy"),
+    staticPage("/terms"),
+    ...KEY_OFFICERS.map(o => staticPage(authorPath(o.slug), "/authors")),
+    { loc: `${SITE_URL}${BLOG_INDEX_PATH}`, lastmod: isoDate(articles[0]?.modifiedAt ?? articles[0]?.publishedAt ?? null) },
+    ...articles.map(article => ({
       loc: `${SITE_URL}${articlePath(article.slug)}`,
       lastmod: isoDate(article.modifiedAt ?? article.publishedAt),
     })),

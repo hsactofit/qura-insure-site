@@ -6,13 +6,17 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, MotionConfig, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, CheckCircle2, HelpCircle, Plus } from "lucide-react";
 import { FAQS, PROCESS_STEPS } from "@/data/content";
-import AboutUs from "@/components/AboutUs/AboutUs";
+import dynamic from "next/dynamic";
 import CoveragePlans from "@/components/CoveragePlans/CoveragePlans";
-import BrandIdentity from "@/components/BrandIdentity/BrandIdentity";
 import QuraCornerBrackets from "@/components/Common/QuraCornerBrackets";
-import EnquiryForm from "@/components/EnquiryForm/EnquiryForm";
 import WhyUs from "@/components/WhyUs/WhyUs";
 import { ScrollProgressBar, ScrollReveal } from "@/components/Common/ScrollReveal";
+
+// Below-the-fold sections are split into their own chunks so they don't compete
+// with the hero for main-thread time. They are still server-rendered.
+const BrandIdentity = dynamic(() => import("@/components/BrandIdentity/BrandIdentity"));
+const AboutUs = dynamic(() => import("@/components/AboutUs/AboutUs"));
+const EnquiryForm = dynamic(() => import("@/components/EnquiryForm/EnquiryForm"));
 
 const reveal = {
   initial: { opacity: 0, y: 36 },
@@ -20,6 +24,9 @@ const reveal = {
   viewport: { once: true, margin: "-80px" },
   transition: { duration: 0.65, ease: "easeOut" as const },
 };
+
+const ENTITY_DEFINITION =
+  "Qura Insure is an IRDAI-registered insurance advisory in India that researches and shortlists term life, health, motor and business policies for free, earning a standard insurer commission that does not change your premium.";
 
 const HERO_TITLES = [
   { lead: "Confidence,", emphasis: "Curated." },
@@ -63,7 +70,6 @@ function HeroTitle() {
 }
 
 export default function QuraLanding() {
-  const [activeFaq, setActiveFaq] = useState(0);
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 900], [0, 110]);
   const heroScale = useTransform(scrollY, [0, 900], [1.04, 1.14]);
@@ -73,19 +79,21 @@ export default function QuraLanding() {
     <div className="bg-bg-main text-primary">
       <ScrollProgressBar />
       <section className="relative min-h-[max(640px,100svh)] overflow-hidden bg-primary">
-        <motion.div style={{ y: heroY, scale: heroScale }} className="absolute -inset-8"><Image src="/qura-family-hero.png" alt="A happy family protected by Qura Insure" fill priority className="object-cover object-center" /></motion.div>
+        <motion.div style={{ y: heroY, scale: heroScale }} className="absolute -inset-8"><Image src="/qura-family-hero.png" alt="A happy family protected by Qura Insure" fill priority sizes="100vw" className="object-cover object-center" /></motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#112541] via-[#112541]/40 to-[#112541]/5" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#112541]/50 via-transparent to-transparent" />
         <QuraCornerBrackets color="lime" size="lg" className="inset-x-2 top-1 bottom-6 md:inset-x-4 md:top-2" />
         <div className="relative z-10 mx-auto flex min-h-[max(640px,100svh)] max-w-7xl items-end px-6 pb-24 pt-36 sm:pb-32 sm:pt-40 md:px-10 md:pb-40">
-          <motion.div {...reveal} className="max-w-5xl text-white">
+          {/* Rendered visible on the server (no entrance fade) so the hero text can paint as the LCP element before hydration. */}
+          <div className="max-w-5xl text-white">
             <HeroTitle />
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/82 sm:mt-7 md:text-xl">Research-led insurance advice, thoughtfully curated around your family. Understand your options, why they fit, and what to do next.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/90 sm:mt-7 md:text-xl">{ENTITY_DEFINITION}</p>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">Research-led insurance advice, thoughtfully curated around your family. Understand your options, why they fit, and what to do next.</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="#contact" className="group inline-flex items-center gap-3 rounded-full bg-cta px-7 py-4 font-bold text-primary shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:bg-cta-hover">Talk to a QURA expert <ArrowRight size={19} className="transition group-hover:translate-x-1" /></Link>
               <Link href="/tools/coverage-check" className="inline-flex items-center rounded-full border border-white/35 bg-white/10 px-7 py-4 font-semibold text-white backdrop-blur-md transition hover:bg-white/20">Explore coverage</Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -153,54 +161,25 @@ export default function QuraLanding() {
 
           {/* Questions */}
           <div className="space-y-3">
-            {FAQS.map((faq, index) => {
-              const open = activeFaq === index;
-              return (
-                <div
-                  key={faq.question}
-                  className={`overflow-hidden rounded-[1.25rem] border bg-white transition-all duration-300 ${
-                    open ? "border-primary/20 shadow-lg" : "border-primary/10 hover:border-primary/20 hover:shadow-md"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setActiveFaq(open ? -1 : index)}
-                    className="flex w-full items-center gap-4 p-5 text-left md:gap-5 md:p-6"
-                  >
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
-                        open ? "bg-primary text-cta" : "bg-surface-sage text-primary"
-                      }`}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex-1 text-base font-semibold md:text-lg">{faq.question}</span>
-                    <motion.span
-                      animate={{ rotate: open ? 45 : 0 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-                        open ? "bg-cta text-primary" : "bg-bg-main text-primary"
-                      }`}
-                    >
-                      <Plus size={18} />
-                    </motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <p className="pb-6 pl-[4.25rem] pr-6 leading-relaxed text-text-muted md:pl-[4.75rem] md:pr-8">{faq.answer}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+            {/* Native <details>: every answer is in the server HTML; only visibility toggles. */}
+            {FAQS.map((faq, index) => (
+              <details
+                key={faq.question}
+                open={index === 0}
+                className="group overflow-hidden rounded-[1.25rem] border border-primary/10 bg-white transition-all duration-300 hover:border-primary/20 hover:shadow-md open:border-primary/20 open:shadow-lg"
+              >
+                <summary className="flex w-full cursor-pointer list-none items-center gap-4 p-5 text-left md:gap-5 md:p-6 [&::-webkit-details-marker]:hidden">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-sage text-xs font-bold text-primary transition-colors group-open:bg-primary group-open:text-cta">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="flex-1 text-base font-semibold md:text-lg">{faq.question}</h3>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg-main text-primary transition duration-300 group-open:rotate-45 group-open:bg-cta">
+                    <Plus size={18} />
+                  </span>
+                </summary>
+                <p className="pb-6 pl-[4.25rem] pr-6 leading-relaxed text-text-muted md:pl-[4.75rem] md:pr-8">{faq.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

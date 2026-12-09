@@ -13,6 +13,11 @@ export type InsuranceProduct = {
   eyebrow: string;
   headline: string;
   headlineEmphasis: string;
+  /** Used as the schema.org Service name, e.g. "Term Life Insurance Advisory". */
+  serviceName: string;
+  serviceType: string;
+  /** Answer-first definition (40–60 words) shown directly under the H1. */
+  definition: string;
   intro: string;
   metaDescription: string;
   image: { src: string; alt: string };
@@ -39,6 +44,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Income protection",
     headline: "Protect the life your family is",
     headlineEmphasis: "building with you.",
+    serviceName: "Term Life Insurance Advisory",
+    serviceType: "Term life insurance",
+    definition:
+      "Term life insurance is a pure protection policy that pays a fixed sum assured to your nominee if you die during the policy term. It has no maturity or investment value, which keeps premiums low. In India, buyers usually choose cover of 10–15 times their annual income, running until their planned retirement age.",
     intro:
       "Term insurance is the simplest and lowest-cost way to protect your family's income. If something happens to you during the policy term, your nominee receives the sum assured to pay for daily expenses, loans and future goals.",
     metaDescription:
@@ -115,6 +124,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Medical security",
     headline: "Quality treatment, without",
     headlineEmphasis: "draining your savings.",
+    serviceName: "Health Insurance Advisory",
+    serviceType: "Health insurance",
+    definition:
+      "Health insurance is a policy that pays for hospitalisation, surgery, day-care procedures and related medical costs up to a chosen sum insured, either cashless at network hospitals or by reimbursement. In India, individual and family floater plans also cover pre- and post-hospitalisation expenses, and premiums can qualify for a tax deduction under Section 80D.",
     intro:
       "A good health policy pays for hospitalisation, surgery and treatment so a medical emergency doesn't become a financial one. With healthcare costs rising faster than incomes, the right sum insured matters as much as having a policy at all.",
     metaDescription:
@@ -196,6 +209,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Employee wellbeing",
     headline: "Benefits your team values,",
     headlineEmphasis: "made simple to run.",
+    serviceName: "Corporate Group Insurance Advisory",
+    serviceType: "Group insurance",
+    definition:
+      "Corporate insurance, or group insurance, is cover an employer buys for its employees under one master policy, typically group health (GMC), group term life (GTL) and group personal accident (GPA). It needs little or no individual medical underwriting, can include employees' families, and is one of the most valued benefits for hiring and retention.",
     intro:
       "Group insurance helps companies of every size attract and keep good people. We design group health, life and accident cover around your workforce and budget, then help with onboarding, renewals and claims.",
     metaDescription:
@@ -276,6 +293,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Vehicle protection",
     headline: "Drive with cover that",
     headlineEmphasis: "actually pays out.",
+    serviceName: "Motor Insurance Advisory",
+    serviceType: "Motor insurance",
+    definition:
+      "Motor insurance is a policy for your car or two-wheeler that covers your legal liability for injury or damage to other people and, with comprehensive or standalone own-damage cover, damage to or theft of your own vehicle. Third-party motor insurance is mandatory in India for every vehicle used on a public road under the Motor Vehicles Act, 1988.",
     intro:
       "Motor insurance protects you against damage to your car or two-wheeler, theft, and your legal liability to others on the road. Third-party cover is mandatory in India. A comprehensive policy with the right add-ons protects your own vehicle too.",
     metaDescription:
@@ -355,6 +376,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Property protection",
     headline: "The home you built,",
     headlineEmphasis: "protected properly.",
+    serviceName: "Home Insurance Advisory",
+    serviceType: "Home insurance",
+    definition:
+      "Home insurance is a property policy that pays to repair or rebuild your house and replace its contents after insured events such as fire, lightning, storms, floods, earthquakes and burglary. Owners can insure both the structure and the contents, while tenants can insure contents alone. In India, the standard home policy every general insurer offers is Bharat Griha Raksha.",
     intro:
       "Home insurance pays to repair or rebuild your house and replace your belongings after fire, floods, earthquakes, burglary and other events. Whether you own or rent, it protects what is often a family's biggest asset for a small yearly premium.",
     metaDescription:
@@ -430,6 +455,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Trip protection",
     headline: "Travel far, knowing",
     headlineEmphasis: "you're covered.",
+    serviceName: "Travel Insurance Advisory",
+    serviceType: "Travel insurance",
+    definition:
+      "Travel insurance is short-term cover for a trip that pays for medical emergencies abroad, emergency evacuation, trip cancellation or interruption, lost passports and delayed or lost baggage. Schengen countries require medical cover of at least €30,000 before issuing a visa, and treatment abroad can cost many times more than the same care in India.",
     intro:
       "Travel insurance covers medical emergencies, trip cancellations, lost baggage and other problems while you're away. Treatment abroad can cost many times more than in India, and some countries require cover before they issue a visa.",
     metaDescription:
@@ -509,6 +538,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Business continuity",
     headline: "Keep your business running,",
     headlineEmphasis: "whatever happens.",
+    serviceName: "Business Insurance Advisory",
+    serviceType: "Business insurance",
+    definition:
+      "Business insurance is a set of policies that protects a company's premises, stock, machinery and income from fire, theft and other insured events, and covers its legal liability to customers, employees and the public. Indian businesses typically combine fire or property cover, burglary, business interruption, public liability and employees' compensation insurance.",
     intro:
       "Business insurance protects your premises, stock, machinery and income, and your liability to customers, employees and the public. We help shops, offices, factories and professional firms build cover that fits how they actually operate.",
     metaDescription:
@@ -587,6 +620,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Digital protection",
     headline: "Your money and data,",
     headlineEmphasis: "safe online.",
+    serviceName: "Cyber Insurance Advisory",
+    serviceType: "Cyber insurance",
+    definition:
+      "Cyber insurance is a policy that covers financial loss and costs from online risks such as fraudulent bank, UPI or card transactions, phishing, identity theft, cyber extortion and data breaches. Individual plans protect personal accounts and devices, while business plans also pay for breach investigation, legal costs, customer notification and lost income.",
     intro:
       "Cyber insurance covers financial loss from online fraud, identity theft, data breaches and ransomware. Individual plans protect your bank accounts, UPI and cards. Business plans pay for breach response, legal costs and lost income.",
     metaDescription:
@@ -668,6 +705,10 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     eyebrow: "Accident protection",
     headline: "When accidents happen,",
     headlineEmphasis: "your income doesn't stop.",
+    serviceName: "Personal Accident Insurance Advisory",
+    serviceType: "Personal accident insurance",
+    definition:
+      "Personal accident insurance is a policy that pays a fixed benefit if an accident causes death or permanent total or partial disability, and often a weekly income while you temporarily cannot work. Unlike health insurance, it pays a set amount regardless of hospital bills, and premiums depend mostly on your occupation rather than your age.",
     intro:
       "Personal accident insurance pays a lump sum if an accident causes death or disability, and a weekly benefit if you can't work for a while. It's low-cost cover that works alongside your health and term life policies.",
     metaDescription:
@@ -744,3 +785,22 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
 ];
 
 export const getInsuranceProduct = (slug: string) => INSURANCE_PRODUCTS.find((p) => p.slug === slug);
+
+/** Self-contained "How much term insurance do I need?" block for /insurance/term-life. */
+export const TERM_COVER_GUIDE = {
+  question: "How much term insurance do I need?",
+  answer: [
+    "Most people need term cover of at least 10 to 15 times their annual income, plus any outstanding loans, minus existing life cover and liquid savings. The multiple depends on age: the younger you are, the more years of income your family would lose, so you should sit at the higher end of the range.",
+    "Worked example: Priya is 32, earns ₹12 lakh a year and has a ₹30 lakh home loan. Fifteen times her income is ₹1.8 crore, and adding the loan gives ₹2.1 crore. She has ₹10 lakh of employer group cover and ₹15 lakh in savings, so her need is about ₹1.85 crore. Because group cover usually ends when you change jobs, she rounds up to a ₹2 crore policy running to age 60. For a figure that includes goals and inflation, use our coverage calculator.",
+  ],
+  table: {
+    caption: "Suggested term cover by annual income (before adding loans or subtracting existing cover)",
+    rows: [
+      { income: "₹6 lakh", low: "₹60 lakh", high: "₹90 lakh" },
+      { income: "₹10 lakh", low: "₹1 crore", high: "₹1.5 crore" },
+      { income: "₹15 lakh", low: "₹1.5 crore", high: "₹2.25 crore" },
+      { income: "₹25 lakh", low: "₹2.5 crore", high: "₹3.75 crore" },
+      { income: "₹50 lakh", low: "₹5 crore", high: "₹7.5 crore" },
+    ],
+  },
+};

@@ -1,0 +1,42 @@
+# Qura Insure
+
+> Qura Insure is an IRDAI-registered insurance advisory in India (IRDAI Registration No. CA1139) that researches and shortlists term life, health, motor, business and other insurance policies for free, earning a standard insurer commission that does not change the customer's premium.
+
+Qura Insure gives research-led, plain-English insurance advice, compares suitable plans across insurers, and supports customers with renewals and claims after purchase. Content on this site is general information for buyers in India, not personalised advice.
+
+## Insurance guides
+
+- [Insurance overview](https://qurainsure.com/insurance): all products Qura Insure advises on
+- [Term Life Insurance](https://qurainsure.com/insurance/term-life): cover sizing (10–15× income), riders, 80C and 10(10D) tax rules
+- [Health Insurance](https://qurainsure.com/insurance/health): sum insured, waiting periods, cashless claims, Section 80D
+- [Corporate Plans](https://qurainsure.com/insurance/corporate): group health (GMC), group term life and group personal accident
+- [Motor Insurance](https://qurainsure.com/insurance/motor): third-party vs comprehensive cover, IDV, add-ons
+- [Home Insurance](https://qurainsure.com/insurance/home): Bharat Griha Raksha, building and contents cover
+- [Travel Insurance](https://qurainsure.com/insurance/travel): medical cover abroad, Schengen visa requirements
+- [Business Insurance](https://qurainsure.com/insurance/business): property, liability and business interruption cover
+- [Cyber Insurance](https://qurainsure.com/insurance/cyber): online fraud, identity theft and data breach cover
+- [Personal Accident Insurance](https://qurainsure.com/insurance/personal-accident): death and disability benefits
+
+## Tools
+
+- [Coverage Check](https://qurainsure.com/tools/coverage-check): calculator for how much term life and health cover you need in India
+
+## Blog
+
+- [Blog index](https://qurainsure.com/blog): all guides
+- [How much term life insurance cover do you need in India?](https://qurainsure.com/blog/how-much-term-life-insurance-cover-do-you-need-india)
+- [Health insurance portability rules: the 60-to-30-day window](https://qurainsure.com/blog/health-insurance-portability-rules-30-60-days)
+- [Health insurance waiting periods under IRDAI 2024 rules](https://qurainsure.com/blog/health-insurance-waiting-period-irdai-2024-rules)
+- [Cashless vs reimbursement health insurance claims](https://qurainsure.com/blog/cashless-vs-reimbursement-claim-health-insurance-india)
+- [Health insurance claim rejected: what to do](https://qurainsure.com/blog/health-insurance-claim-rejected-what-to-do)
+- [Claim settlement ratio for term insurance (IRDAI 2024-25)](https://qurainsure.com/blog/claim-settlement-ratio-term-insurance-irdai-2024-25)
+
+## Company, IRDAI officers and contact
+
+- Brand: Qura Insure — https://qurainsure.com/
+- IRDAI Registration No.: CA1139
+- [Harsh Shah, Principal Officer (IRDAI-certified)](https://qurainsure.com/authors/harsh-shah)
+- [Harshad Nagtilak, Specified Person (IRDAI-certified)](https://qurainsure.com/authors/harshad-nagtilak)
+- [Siyaa Deshmukh, Specified Person (IRDAI-certified)](https://qurainsure.com/authors/siyaa-deshmukh)
+- [Contact an advisor](https://qurainsure.com/#contact)
+- [Privacy Policy](https://qurainsure.com/privacy) · [Terms of Use](https://qurainsure.com/terms)

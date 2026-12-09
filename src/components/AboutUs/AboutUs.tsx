@@ -1,47 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Award, CheckCircle2, ShieldCheck, UserCheck } from "lucide-react";
 import QuraCornerBrackets from "@/components/Common/QuraCornerBrackets";
 import { IRDAI_REGISTRATION, isRegistrationComplete } from "@/data/content";
+import { KEY_OFFICERS, PROMOTER, authorPath } from "@/data/team";
 
-const promoter = {
-  name: "Devendra Ghodnadikar",
-  role: "Promoter & Director",
-  qualification: "MBA",
-  experience: "35+ Years in Financial Markets",
-  bio: "Mr. Ghodnadikar holds an MBA and brings over 35 years of deep-rooted experience in financial markets, stock broking, and insurance. As a founding member since incorporation, he stands as the cornerstone of Qura Insure's foundation, embodying the profound expertise that forms the bedrock of our client-focused approach. His commitment to excellence ensures clients receive bespoke, dependable financial services.",
-  strengths: ["Financial Markets", "35+ Yrs Leadership", "Founding Director"],
-};
+const promoter = PROMOTER;
 
-const keyOfficers = [
-  {
-    name: "Harsh Shah",
-    designation: "Principal Officer (PO)",
-    qualification: "B.Com, pursuing MBA",
-    experience: "2 Years Experience",
-    detail: "Experienced in client servicing, backoffice operations, and vendor management. Leads IRDAI compliance and customer operations.",
-    badgeIcon: ShieldCheck,
-  },
-  {
-    name: "Harshad Nagtilak",
-    designation: "Specified Person (SP)",
-    qualification: "B.Com",
-    experience: "9+ Years Experience",
-    detail: "9+ years total experience in premier banking institutions (HDFC Bank, IDFC First Bank & Kotak Bank) as Relationship Manager & Wealth Manager.",
-    badgeIcon: Award,
-  },
-  {
-    name: "Siyaa Deshmukh",
-    designation: "Specified Person (SP)",
-    qualification: "B.Com",
-    experience: "2 Years Experience",
-    detail: "Specializes in backend client handling, policy servicing, and seamless customer support.",
-    badgeIcon: UserCheck,
-  },
-];
+const OFFICER_ICONS = [ShieldCheck, Award, UserCheck];
+const keyOfficers = KEY_OFFICERS.map((officer, i) => ({ ...officer, badgeIcon: OFFICER_ICONS[i] ?? UserCheck }));
 
 const operationalLeaders = [
   {
@@ -162,7 +133,7 @@ export default function AboutUs() {
                     <span className="shrink-0 rounded-xl bg-cta/15 p-3 text-cta"><IconComp size={22} /></span>
                     <span className="text-right text-xs font-bold uppercase tracking-[.14em] text-cta">{officer.designation}</span>
                   </div>
-                  <h4 className="mt-6 text-2xl font-semibold text-white">{officer.name}</h4>
+                  <h4 className="mt-6 text-2xl font-semibold text-white"><Link href={authorPath(officer.slug)} className="hover:text-cta transition-colors">{officer.name}</Link></h4>
                   <div className="mt-1 text-xs font-medium text-white/60">{officer.qualification}</div>
                   <div className="mt-4 rounded-xl bg-primary/40 px-3.5 py-2 text-xs font-semibold text-cta border border-white/5">
                     {officer.experience}
