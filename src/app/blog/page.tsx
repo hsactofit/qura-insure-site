@@ -4,6 +4,8 @@ import { ArrowRight, ArrowLeft } from "lucide-react";
 import BlogImage from "@/components/Blog/BlogImage";
 import { BLOG_INDEX_PATH, SITE_NAME, SITE_URL, articlePath } from "@/lib/rankmesh/config.server";
 import { formatDate, getBlogSnapshot } from "@/lib/rankmesh/blog.server";
+import { isMergedBlogPost } from "@/lib/redirects";
+import { OG_DEFAULTS } from "@/lib/site";
 
 // Rendered per request from the in-memory RankMesh snapshot; never prerendered.
 export const dynamic = "force-dynamic";
@@ -18,7 +20,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/blog">): Pr
     title: { absolute: `Blog | ${SITE_NAME}` },
     description: DESCRIPTION,
     alternates: { canonical },
-    openGraph: { type: "website", url: canonical, title: `Blog | ${SITE_NAME}`, description: DESCRIPTION },
+    openGraph: { ...OG_DEFAULTS, type: "website", url: canonical, title: `Blog | ${SITE_NAME}`, description: DESCRIPTION },
   };
 }
 
@@ -28,7 +30,7 @@ function parsePage(value: string | string[] | undefined) {
 }
 
 export default async function BlogIndexPage({ searchParams }: PageProps<"/blog">) {
-  const { articles } = await getBlogSnapshot();
+  const articles = (await getBlogSnapshot()).articles.filter(a => !isMergedBlogPost(a.slug));
   const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
   const page = Math.min(parsePage((await searchParams).page), totalPages);
   const visible = articles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);

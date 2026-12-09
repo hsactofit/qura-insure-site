@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses `next/font/local` to self-host QURA's approved Inclusive Sans and Zalando Sans Expanded fonts, including their italic variants. The variable TTFs and their SIL Open Font License files are in `src/app/fonts`, sourced from the Google Fonts repository. Builds do not fetch fonts from Google.
+This project uses `next/font/local` to self-host QURA's approved Inclusive Sans and Zalando Sans Expanded fonts, including their italic variants. The variable fonts (from the Google Fonts repository, losslessly converted from TTF to WOFF2 without subsetting) and their SIL Open Font License files are in `src/app/fonts`. Builds do not fetch fonts from Google.
 
 ## Brand and booking configuration
 

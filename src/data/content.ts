@@ -136,22 +136,23 @@ export const BENEFITS = [
   },
 ];
 
+// Each answer is a self-contained, direct answer of 40-80 words (quotable on its own).
 export const FAQS = [
   {
     question: "Do you charge any advisory fees?",
-    answer: "No, our advisory services are completely free for you. We earn a standard commission from the insurance companies when you buy a policy through us, which does not affect your premium.",
+    answer: "No. Qura Insure's advice is completely free for you. As an IRDAI-registered intermediary, we earn a standard commission from the insurance company when you buy a policy through us, and that commission does not affect your premium. You never pay us a separate fee for the needs assessment, the comparison of plans, or the claims support you receive after buying.",
   },
   {
     question: "Why shouldn't I just buy directly from the insurer?",
-    answer: "Buying through us costs exactly the same as buying directly. However, we provide unbiased advice, help you compare across insurers, and offer ongoing claims guidance.",
+    answer: "Buying through Qura Insure costs exactly the same as buying directly from the insurer. The difference is the help you get: unbiased advice, a side-by-side comparison of suitable plans across insurers, plain-English explanations of exclusions and waiting periods, a check of your disclosures before you apply, and ongoing guidance at renewal and claim time from an advisor who knows your policy.",
   },
   {
     question: "How long does the policy issuance take?",
-    answer: "Issuance timelines depend on the insurer, the policy, underwriting, and any required documents or medical checks. Your advisor will explain the steps and help you track progress.",
+    answer: "Issuance time depends on the insurer, the type of policy, underwriting, and any documents or medical checks required. Simpler policies can be issued quickly once payment is made, while term life and new health policies usually take longer because insurers may ask for income proof or medical tests. Your advisor explains each step up front and helps you track progress until the policy is issued.",
   },
   {
     question: "Will you help me if my claim gets rejected?",
-    answer: "Absolutely. We have a dedicated claims assistance team that will advocate on your behalf and help resolve any unjustified claim rejections.",
+    answer: "Absolutely. If a claim is rejected or only partly paid, our dedicated claims assistance team reviews the insurer's reasons against your policy wording, helps you prepare the documents and a written representation, and advocates on your behalf with the insurer. If an unjustified rejection is still not resolved, we guide you on escalating to the Insurance Ombudsman or IRDAI's Bima Bharosa grievance portal.",
   },
 ];
 

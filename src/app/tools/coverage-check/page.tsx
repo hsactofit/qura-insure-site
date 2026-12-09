@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import CoverageCalculator from "@/components/CoverageCalculator/CoverageCalculator";
+import { OG_DEFAULTS, ORGANIZATION_ID, WEBSITE_ID, absoluteUrl, breadcrumbJsonLd, serializeJsonLd } from "@/lib/site";
 
 const TITLE = "Coverage Check: Life & Health Cover Calculator | Qura Insure";
 const DESCRIPTION =
@@ -10,7 +11,31 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/tools/coverage-check" },
-  openGraph: { type: "website", url: "/tools/coverage-check", title: TITLE, description: DESCRIPTION },
+  openGraph: { ...OG_DEFAULTS, type: "website", url: "/tools/coverage-check", title: TITLE, description: DESCRIPTION },
+};
+
+const PAGE_URL = absoluteUrl("/tools/coverage-check");
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORGANIZATION_ID },
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+    },
+    breadcrumbJsonLd(
+      [
+        { name: "Home", path: "/" },
+        { name: "Coverage Check", path: "/tools/coverage-check" },
+      ],
+      `${PAGE_URL}#breadcrumb`,
+    ),
+  ],
 };
 
 const METHOD = [
@@ -37,6 +62,7 @@ const METHOD = [
 export default function CoverageCheckPage() {
   return (
     <div className="bg-bg-main text-primary">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(JSON_LD) }} />
       <section className="pt-32 pb-10 md:pt-40">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 md:px-10 lg:grid-cols-[1.2fr_.8fr]">
           <div>
