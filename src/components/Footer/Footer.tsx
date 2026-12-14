@@ -60,6 +60,7 @@ export default function Footer() {
             <nav aria-label="Legal" className="flex gap-5">
               <Link href="/privacy" className="text-surface-sage hover:text-cta transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="text-surface-sage hover:text-cta transition-colors">Terms of Use</Link>
+              <Link href="/delete-account" className="text-surface-sage hover:text-cta transition-colors">Delete Account</Link>
             </nav>
           </div>
           <p className="text-center md:text-right">
