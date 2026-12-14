@@ -34,7 +34,7 @@ const SECTIONS: LegalSection[] = [
         </p>
         <p>
           This policy applies to {LEGAL_ENTITY.website.replace(/^https?:\/\//, "")}, its sub-domains (including our client and employee
-          portals), and to calls, messages and emails we exchange with you. It should be read with our{" "}
+          portals), the Qura Insure mobile app, and to calls, messages and emails we exchange with you. It should be read with our{" "}
           <Link href="/terms">Terms of Use</Link>.
         </p>
       </>
