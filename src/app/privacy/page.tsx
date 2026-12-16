@@ -159,6 +159,10 @@ const SECTIONS: LegalSection[] = [
             relationship management (CRM) system, telephony, messaging and email providers, and analytics providers.
           </li>
           <li>
+            <strong>AI service providers</strong> (such as OpenAI) that read the policy documents you upload, so we can fill in your
+            policy details for you.
+          </li>
+          <li>
             <strong>Regulators and authorities</strong> such as IRDAI, the Insurance Ombudsman, tax authorities, the Financial
             Intelligence Unit, law enforcement and courts, where the law requires or permits it.
           </li>
