@@ -7,9 +7,10 @@ import { Ambulance, Briefcase, Building2, Car, ChevronDown, House, LockKeyhole, 
 import { motion, AnimatePresence } from "framer-motion";
 import { BOOKING_URL, INSURANCE_MENU, NAV_LINKS, TOOLS_MENU } from "@/data/content";
 import { cn } from "@/lib/utils";
-import SignInDialog from "./SignInDialog";
 
 const INSURANCE_ICONS = { ShieldCheck, HeartPulse, Building2, Car, House, Plane, Briefcase, LockKeyhole, Ambulance };
+
+const CLIENT_LOGIN_URL = "https://client.qurainsure.com/";
 
 const planHref = (slug: string) => `/insurance/${slug}`;
 
@@ -18,7 +19,6 @@ type MenuKey = "insurance" | "tools";
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [signInOpen, setSignInOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpenMenu, setMobileOpenMenu] = useState<MenuKey | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -196,15 +196,13 @@ export default function Navbar() {
             >
               Talk to an advisor
             </Link>
-            <button
-              type="button"
-              onClick={() => setSignInOpen(true)}
-              aria-haspopup="dialog"
+            <a
+              href={CLIENT_LOGIN_URL}
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-primary hover:bg-accent-hover text-sm font-semibold rounded-full transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <LogIn size={16} />
               Sign in
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -306,18 +304,14 @@ export default function Navbar() {
             </nav>
             <div className="h-px w-full bg-border-subtle my-2" />
             <div className="flex flex-col gap-4">
-              <button
-                type="button"
-                aria-haspopup="dialog"
+              <a
+                href={CLIENT_LOGIN_URL}
                 className="inline-flex items-center justify-center gap-2 py-3 text-base font-medium text-primary bg-bg-main hover:bg-surface-sage transition-colors rounded-lg"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setSignInOpen(true);
-                }}
+                onClick={() => setMobileMenuOpen(false)}
               >
                 <LogIn size={18} />
                 Sign in
-              </button>
+              </a>
               <Link
                 href={BOOKING_URL ?? "/#contact"}
                 className="text-center py-3 text-base font-medium text-text-inverse bg-cta hover:bg-cta-hover text-primary transition-colors rounded-lg shadow-sm"
@@ -330,7 +324,6 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      <SignInDialog open={signInOpen} onClose={() => setSignInOpen(false)} />
     </motion.header>
   );
 }
