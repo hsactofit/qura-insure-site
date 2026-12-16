@@ -101,3 +101,4 @@ or a host that runs Next.js server functions and the proxy. A static export
 
 **Tests:** `npm test` runs Vitest with a mocked RankMesh API and dummy
 credentials. Also run `npm run build` and `npx eslint src/lib src/app`.
+
