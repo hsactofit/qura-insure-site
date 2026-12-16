@@ -193,7 +193,7 @@ export const LEGAL_ENTITY = {
   cin: "",
   registeredAddress: "",
   website: "https://qurainsure.com",
-  supportEmail: "",
+  supportEmail: "support@qurainsure.com",
   supportPhone: "",
   grievanceOfficer: { name: "", email: "", phone: "" },
   jurisdictionCity: "", // courts with exclusive jurisdiction, e.g. "Mumbai"
